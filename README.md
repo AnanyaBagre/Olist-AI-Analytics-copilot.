@@ -33,14 +33,30 @@ python src/rfm_segmentation.py
 streamlit run app/streamlit_app.py
 ```
 
-## 5. Key findings (fill with YOUR numbers)
-| Finding | Evidence | Recommendation | Expected impact |
-|---|---|---|---|
-| Late deliveries lower review scores | Avg review X (on time) vs Y (late) | Prioritise delay-prone routes/sellers | Fewer 1-2 star reviews |
-| Top SHAP drivers of delay: ___ | `reports/shap_summary.png` | ___ | ___ |
-| Segment ___ drives Z% of revenue | `reports/rfm_segment_summary.csv` | Win-back offer for at-risk high-value | ___ |
+## 5. Key findings and recommendations
 
-## 6. Model results (fill in)
+### Customer segmentation (RFM + K-Means, k=4)
+| Segment | Customers | Avg recency (days) | Avg orders | Avg spend (R$) | Revenue share |
+|---|---|---|---|---|---|
+| Recent one-time buyers | 49,467 | 127 | 1.0 | 123 | 39.6% |
+| Lapsed one-time buyers | 36,541 | 387 | 1.0 | 124 | 29.4% |
+| High-value one-timers (at risk) | 4,548 | 231 | 1.0 | 862 | 25.4% |
+| Repeat customers | 2,801 | 219 | 2.1 | 309 | 5.6% |
+
+- **Finding:** about 97% of customers bought only once. A small group of 4,548 high-spend customers (about 5% of customers) brings 25.4% of revenue and has not returned for about 8 months.
+- **Recommendation:** run a personalised win-back offer and priority delivery for the high-value segment, a 30-60 day second-purchase nudge for recent buyers, and a low-cost reactivation email for lapsed buyers.
+
+### Late-delivery drivers (SHAP)
+![SHAP summary](reports/shap_summary.png)
+
+- Orders with short estimated delivery windows are the most at risk of being late.
+- Higher freight cost and cross-state shipments increase late risk. Customers in Bahia and Pernambuco show higher risk.
+- **Recommendation:** flag short-promise and high-freight orders for faster handling, pad delivery estimates for risky routes, and onboard sellers closer to the Northeast.
+
+_SHAP shows what the model relies on, not proven cause and effect._
+
+## 6. Model results
+_To be added after training._
 | Model | Recall (late) | Precision (late) | PR-AUC |
 |---|---|---|---|
 | Logistic Regression (baseline) | | | |
