@@ -1,0 +1,11 @@
+pandas
+numpy
+sqlalchemy
+pymysql
+python-dotenv
+scikit-learn
+xgboost
+shap
+matplotlib
+streamlit
+anthropic
