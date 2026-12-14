@@ -2,7 +2,7 @@
 
 End-to-end analytics project on 100K+ Brazilian e-commerce orders (Olist): SQL analytics, ML (late-delivery prediction with SHAP, RFM customer segmentation), and a GenAI text-to-SQL assistant.
 
-**Status:** In progress. SQL, ML and AI app code are complete; results and screenshots are being added.
+**Live demo:** _add Streamlit link_ | **Dashboard:** _add Power BI link/screenshot_
 
 ## 1. Business problem
 The company faces late deliveries and low repeat-purchase rates. Goals: find what drives delays, predict risky orders, segment customers for retention, and let non-technical managers query data in plain English.
@@ -33,18 +33,14 @@ python src/rfm_segmentation.py
 streamlit run app/streamlit_app.py
 ```
 
-## 5. Key findings and recommendations
-_Results will be added after running the analysis on the full dataset._
-
+## 5. Key findings (fill with YOUR numbers)
 | Finding | Evidence | Recommendation | Expected impact |
 |---|---|---|---|
 | Late deliveries lower review scores | Avg review X (on time) vs Y (late) | Prioritise delay-prone routes/sellers | Fewer 1-2 star reviews |
 | Top SHAP drivers of delay: ___ | `reports/shap_summary.png` | ___ | ___ |
 | Segment ___ drives Z% of revenue | `reports/rfm_segment_summary.csv` | Win-back offer for at-risk high-value | ___ |
 
-## 6. Model results
-_To be added after training._
-
+## 6. Model results (fill in)
 | Model | Recall (late) | Precision (late) | PR-AUC |
 |---|---|---|---|
 | Logistic Regression (baseline) | | | |
