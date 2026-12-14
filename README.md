@@ -47,7 +47,7 @@ streamlit run app/streamlit_app.py
 - **Recommendation:** run a personalised win-back offer and priority delivery for the high-value segment, a 30-60 day second-purchase nudge for recent buyers, and a low-cost reactivation email for lapsed buyers.
 
 ### Late-delivery drivers (SHAP)
-![SHAP summary](reports/shap_summary.png)
+![SHAP summary](shap_summary.png)
 
 - Orders with short estimated delivery windows are the most at risk of being late.
 - Higher freight cost and cross-state shipments increase late risk. Customers in Bahia and Pernambuco show higher risk.
