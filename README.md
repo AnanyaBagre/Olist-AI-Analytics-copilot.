@@ -1,4 +1,3 @@
-# Olist-AI-Analytics-copilot.
 # AI Analytics Copilot: Olist E-commerce
 
 End-to-end analytics project on 100K+ Brazilian e-commerce orders (Olist): SQL analytics, ML (late-delivery prediction with SHAP, RFM customer segmentation), and a GenAI text-to-SQL assistant.
