@@ -56,13 +56,17 @@ streamlit run app/streamlit_app.py
 _SHAP shows what the model relies on, not proven cause and effect._
 
 ## 6. Model results
-_To be added after training._
+Time-based split: trained on the first 80% of orders, tested on the last 20% (19,294 orders, 5.3% late; random PR-AUC baseline = 0.05).
+
 | Model | Recall (late) | Precision (late) | PR-AUC |
 |---|---|---|---|
-| Logistic Regression (baseline) | | | |
-| XGBoost | | | |
+| v1 Logistic Regression (balanced) | 0.82 | 0.09 | 0.114 |
+| v1 XGBoost (scale_pos_weight) | 0.27 | 0.11 | 0.112 |
+| v2 XGBoost + distance + seller history (tuned threshold) | 0.32 | 0.07 | 0.075 |
 
-Only ~8% of orders are late, so accuracy is misleading; I use recall/precision/PR-AUC, `scale_pos_weight`, and a **time-based split** to avoid leakage.
+**Takeaway:** order-level features carry weak signal (PR-AUC about 2x random in v1). Adding seller-customer distance and seller history did not improve results on a time-based test set. The late rate in the test period (5.3%) is lower than in the full data (8.1%), so patterns from earlier months may not hold later. Reliable prediction would need carrier and seller handling-time data, which this dataset does not have.
+
+**How the model is used:** SHAP explains the drivers of delay (see section 5). The model is not meant as a production predictor.
 
 ## 7. GenAI layer
 Text-to-SQL: question + schema -> LLM -> SQL validated as read-only (blocks DROP/DELETE etc.) -> run on MySQL -> auto-retry on error -> LLM explains result.
